@@ -1,0 +1,5 @@
+{"id": "deb25d6c-6d9d-4d95-9bae-74c5e619e0be", "name": "frank", "deadline": "2025-11-27", "color": "#60a5fa", "archived": false, "order": 0, "notes": "ddgdgdg"}
+{"id": "a2", "name": "Sample deadline", "deadline": "2025-12-31", "color": "#F97316", "archived": false, "order": 1, "notes": "Try changing color or archiving."}
+{"id": "a557fb68-8d9d-4efb-9fc8-97ff9978a8a9", "name": "task1", "deadline": "2025-11-23", "color": "#60a5fa", "archived": true, "order": 2, "notes": ""}
+{"id": "9c49a17d-adff-41bc-8184-16b70d2c0325", "name": "task1", "deadline": null, "color": "#60a5fa", "archived": false, "order": 0, "notes": ""}
+{"id": "cc7e7757-69ab-4a86-bf99-a8484dac6975", "name": "test add", "deadline": null, "color": "#60A5FA", "archived": false, "order": 0, "notes": ""}
