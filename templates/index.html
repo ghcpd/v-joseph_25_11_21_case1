@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Todo Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-10">
+	<header class="flex flex-col gap-2 mb-10">
+		<h1 class="text-3xl font-bold tracking-tight">Todo Management Dashboard</h1>
+		<p class="text-slate-400 max-w-2xl">Organize tasks with colors, deadlines, archives, and drag & drop. Click a task for details and quick edits.</p>
+	</header>
+
+	<div class="grid lg:grid-cols-3 gap-6">
+		<div class="lg:col-span-1">
+			<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 shadow-xl shadow-slate-900/50">
+				<h2 class="text-xl font-semibold mb-4">Add Task</h2>
+				<form id="add-task-form" class="space-y-4">
+					<div>
+						<label class="block text-sm font-medium text-slate-300 mb-1">Title <span class="text-rose-400">*</span></label>
+						<input name="title" required class="w-full rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition" placeholder="e.g. Prepare meeting notes" />
+					</div>
+					<div>
+						<label class="block text-sm font-medium text-slate-300 mb-1">Description</label>
+						<textarea name="description" rows="3" class="w-full rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition" placeholder="Optional details"></textarea>
+					</div>
+					<div class="flex gap-4">
+						<div class="flex-1">
+							<label class="block text-sm font-medium text-slate-300 mb-1">Deadline</label>
+							<input type="datetime-local" name="deadline" class="w-full rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition" />
+						</div>
+						<div class="w-24">
+							<label class="block text-sm font-medium text-slate-300 mb-1">Color</label>
+							<input type="color" name="color" value="#6366f1" class="w-full h-10 p-0 border-0 bg-transparent rounded" />
+						</div>
+					</div>
+					<button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-400 active:bg-brand-600 text-white font-medium px-4 py-2.5 transition shadow-lg shadow-brand-500/30">
+						Create Task
+					</button>
+				</form>
+			</div>
+		</div>
+
+		<div class="lg:col-span-2">
+			<div class="flex items-center justify-between mb-4">
+				<div class="inline-flex rounded-full bg-slate-800 p-1">
+					<button data-tab="active" class="tab-button px-4 py-1.5 text-sm font-medium rounded-full bg-slate-900 text-white shadow">Active</button>
+					<button data-tab="archived" class="tab-button px-4 py-1.5 text-sm font-medium rounded-full text-slate-400 hover:text-white transition">Archived</button>
+				</div>
+				<span id="task-count" class="text-sm text-slate-500"></span>
+			</div>
+
+			<div id="empty-state" class="hidden flex flex-col items-center justify-center gap-2 border border-dashed border-slate-800 rounded-2xl p-10 text-center text-slate-500">
+				<span class="text-lg font-medium">No tasks yet</span>
+				<span class="text-sm">Create your first task to get started.</span>
+			</div>
+
+			<div id="active-list" class="space-y-3 min-h-[120px]"></div>
+			<div id="archived-list" class="space-y-3 min-h-[120px] hidden"></div>
+		</div>
+	</div>
+</div>
+
+<!-- Task Detail Modal -->
+<div id="task-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-40">
+	<div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl shadow-2xl shadow-black/50 p-6 relative">
+		<button id="modal-close" class="absolute top-4 right-4 text-slate-400 hover:text-slate-200 text-2xl leading-none">&times;</button>
+		<h3 class="text-2xl font-semibold mb-1" id="modal-title"></h3>
+		<p class="text-sm text-slate-500 mb-3" id="modal-deadline"></p>
+		<p class="text-sm text-slate-400 mb-4 whitespace-pre-wrap" id="modal-description"></p>
+		<div class="flex flex-wrap gap-3 text-xs text-slate-500 mb-4">
+			<span id="modal-created"></span>
+			<span id="modal-updated"></span>
+		</div>
+		<form id="edit-task-form" class="space-y-3">
+			<div>
+				<label class="block text-xs font-medium text-slate-300 mb-1">Title</label>
+				<input name="title" class="w-full rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+			</div>
+			<div>
+				<label class="block text-xs font-medium text-slate-300 mb-1">Description</label>
+				<textarea name="description" rows="3" class="w-full rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"></textarea>
+			</div>
+			<div class="flex gap-4">
+				<div class="flex-1">
+					<label class="block text-xs font-medium text-slate-300 mb-1">Deadline</label>
+					<input type="datetime-local" name="deadline" class="w-full rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+				</div>
+				<div class="w-24">
+					<label class="block text-xs font-medium text-slate-300 mb-1">Color</label>
+					<input type="color" name="color" class="w-full h-10 p-0 border-0 bg-transparent rounded" />
+				</div>
+			</div>
+			<div class="flex flex-wrap items-center gap-2 pt-2">
+				<button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 hover:bg-brand-400 text-white text-sm font-medium px-4 py-2 transition shadow-md shadow-brand-500/30">Save</button>
+				<button type="button" id="modal-archive-btn" class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium px-4 py-2 transition">Archive</button>
+				<button type="button" id="modal-unarchive-btn" class="hidden inline-flex items-center justify-center gap-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium px-4 py-2 transition">Unarchive</button>
+				<button type="button" id="modal-delete-btn" class="ml-auto inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium px-4 py-2 transition">Delete</button>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}
