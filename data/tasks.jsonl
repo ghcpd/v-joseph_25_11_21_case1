@@ -1,0 +1,3 @@
+{"id": "sample-1", "name": "Welcome to your new Todo dashboard!", "description": "Try drag-and-drop to reorder, edit, archive or delete this sample.", "deadline": null, "color": "#60a5fa", "archived": false, "position": 2, "created_at": "2025-11-21T00:00:00Z"}
+{"id": "50ae9d56-3eb4-4ceb-99fb-427a02676409", "name": "task1", "description": "task1 descs", "deadline": "2025-11-08", "color": "#0e4486", "archived": true, "position": 3, "created_at": "2025-11-21T08:01:17.757968Z"}
+{"id": "32ba8bd3-4980-411d-9b7e-8289b99e49aa", "name": "task2", "description": "", "deadline": "2025-11-05", "color": "#042e62", "archived": false, "position": 4, "created_at": "2025-11-21T08:02:18.122139Z"}

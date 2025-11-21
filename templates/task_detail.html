@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 min-h-screen p-6">
+    <div class="max-w-3xl mx-auto">
+      <a href="/" class="text-indigo-600 hover:underline">← Back to dashboard</a>
+      <div class="bg-white p-6 rounded shadow mt-4">
+        <div class="flex items-center gap-4">
+          <div style="background-color: {{ task.color }};" class="w-12 h-12 rounded"></div>
+          <div>
+            <h1 class="text-2xl font-bold">{{ task.name }}</h1>
+            {% if task.deadline %}
+            <div class="text-sm text-slate-500">Due: {{ task.deadline }}</div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="mt-4 text-slate-700">{{ task.description or "No description" }}</div>
+        <div class="mt-4">
+          <span class="text-sm text-slate-500">Archived:</span> <strong>{{ task.archived }}</strong>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>
