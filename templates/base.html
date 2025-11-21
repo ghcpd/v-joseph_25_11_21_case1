@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Elegant Flask-powered task management dashboard">
+  <title>{% block title %}FocusFlow Tasks{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              400: '#7c83ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            }
+          },
+          boxShadow: {
+            glow: '0 20px 80px rgba(99,102,241,0.25)'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': {opacity: 0, transform: 'translateY(0.75rem)'},
+              '100%': {opacity: 1, transform: 'translateY(0)'}
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn .4s ease forwards'
+          }
+        }
+      }
+    };
+  </script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js" referrerpolicy="no-referrer"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+  {% block body %}{% endblock %}
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
