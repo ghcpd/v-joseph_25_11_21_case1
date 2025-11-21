@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Task Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 min-h-screen p-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-white p-6 rounded-xl shadow">
+        <div class="flex items-start gap-4">
+          <div class="w-3 h-14" style="background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95)); border-left: 6px solid {{ task.color }}"></div>
+          <div>
+            <h1 class="text-2xl font-bold">{{ task.name }}</h1>
+            <div class="text-sm text-slate-500">ID: {{ task.id }}</div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="text-slate-700">Deadline</div>
+          <div class="mt-1 text-slate-600">{{ task.deadline or 'Not set' }}</div>
+        </div>
+
+        <div class="mt-4">
+          <div class="text-slate-700">Notes</div>
+          <div class="mt-1 text-slate-600">{{ task.notes or '—' }}</div>
+        </div>
+
+        <div class="mt-6 flex gap-2">
+          <a href="/" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">Back</a>
+          <button id="toggle-archive" class="px-4 py-2 bg-{{ 'green' if task.archived else 'yellow' }}-100 rounded-lg">{{ 'Unarchive' if task.archived else 'Archive' }}</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
